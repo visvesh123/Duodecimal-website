@@ -1,0 +1,7 @@
+export { Contact } from "./Contact"
+export { Footer } from "./Footer"
+export { Header } from "./Header"
+export { Logo } from "./Logo"
+export { Motion } from "./Motion"
+export { PageIntro } from "./PageIntro"
+export { ScrollToTop } from "./ScrollToTop"

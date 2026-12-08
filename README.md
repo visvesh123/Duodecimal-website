@@ -1,1 +1,8 @@
-# Here are your Instructions
+# Duodecimal
+
+Official website. Vite + React.
+
+```bash
+npm install
+npm run dev
+```
