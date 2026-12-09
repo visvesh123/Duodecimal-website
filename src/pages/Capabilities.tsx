@@ -18,7 +18,7 @@ export default function Capabilities() {
   return (
     <main id="main">
       <PageIntro
-        image="/media/abstract-lattice.jpg"
+        image="/media/capabilities-hero.jpg"
         title="Enterprise AI, done properly."
         lede="Intelligence your teams can use from day one."
       />

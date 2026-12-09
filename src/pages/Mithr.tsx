@@ -263,7 +263,7 @@ function MithrHero() {
         )}
       </div>
       <div className="wrap mithr-hero-copy">
-        <img className="mithr-logo" src="/mithr/logo-white.png" alt="MITHR" />
+        <img className="mithr-logo" src="/mithr/logo-white.png?v=2" alt="MITHR" />
         <h1>Your intelligent digital friend.</h1>
         <p>An AI-powered digital human that welcomes, guides, and assists. In voice and text, in the languages people speak.</p>
         <div className="mithr-actions">

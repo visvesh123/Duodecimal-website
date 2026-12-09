@@ -85,8 +85,14 @@ img, video { max-width: 100%; display: block; }
   color: #fff;
 }
 
+.logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
 .logo img {
-  height: 22px;
+  height: 32px;
   width: auto;
   mix-blend-mode: screen;
 }
@@ -979,7 +985,7 @@ img, video { max-width: 100%; display: block; }
 
 .statement {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1fr;
   gap: 40px;
   align-items: start;
   padding: 92px 0 28px;
@@ -1055,8 +1061,8 @@ img, video { max-width: 100%; display: block; }
   width: min(var(--wrap), calc(100% - 64px));
   margin: 36px auto 12px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 460px;
+  grid-template-columns: 1fr;
+  min-height: 0;
   border-radius: 28px;
   overflow: hidden;
   background: #f3f3f3;
@@ -1083,7 +1089,7 @@ img, video { max-width: 100%; display: block; }
   color: #222;
 }
 
-.note-panel { color: #fff; padding: 36px 40px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 460px; }
+.note-panel { color: #fff; padding: 36px 40px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; }
 .tone-red { background: #2f45e6; }
 .tone-green { background: #0c1428; }
 .tone-ink { background: #1c1f24; }
@@ -1100,7 +1106,7 @@ img, video { max-width: 100%; display: block; }
 .note-panel h3 { font-family: var(--display); font-weight: 300; font-size: clamp(32px, 3vw, 44px); letter-spacing: -0.03em; line-height: 1.1; }
 .note-panel p { margin-top: 12px; max-width: 32ch; color: rgba(255, 255, 255, 0.9); }
 
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; }
+.cards { display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: 28px; }
 .card { display: block; color: inherit; }
 .card img { width: 100%; height: 220px; object-fit: cover; }
 .card small { display: block; margin-top: 14px; color: var(--red); font-family: var(--display); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -1109,7 +1115,7 @@ img, video { max-width: 100%; display: block; }
 .card em { display: inline-block; margin-top: 12px; font-style: normal; color: var(--ink); font-family: var(--display); }
 .card:hover em { color: var(--red); }
 
-.steps-4 { grid-template-columns: repeat(4, 1fr); }
+.steps-4 { grid-template-columns: 1fr; }
 .steps-4 span { font-size: 72px; }
 
 .faq { padding: 12px 0 64px; }
@@ -1183,7 +1189,7 @@ img, video { max-width: 100%; display: block; }
 
 .row-static {
   display: grid;
-  grid-template-columns: minmax(200px, 320px) 1fr;
+  grid-template-columns: 1fr;
   gap: 12px 32px;
   padding: 22px 0;
   border-top: 1px solid var(--line);
@@ -1251,6 +1257,47 @@ img, video { max-width: 100%; display: block; }
 .statement .watch:hover img { transform: scale(1.06); }
 .card h3, .card p, .card small, .card em { transition: color 0.25s ease; }
 .card:hover h3 { color: var(--red); }
+
+.stories-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.75fr);
+  gap: 20px 48px;
+  align-items: end;
+}
+.stories-head > p {
+  margin: 0 0 6px;
+  max-width: 38ch;
+  color: var(--body);
+  font-size: 17px;
+}
+#stories .stories-cards {
+  margin-top: 40px;
+  gap: 28px;
+  align-items: stretch;
+}
+#stories .story {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+#stories .story img { height: 232px; }
+#stories .story > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+#stories .story p { max-width: 38ch; }
+#stories .story em {
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 15px;
+}
+#stories .story em::after { content: " \2192"; }
+
+@media (max-width: 980px) {
+  .stories-head { grid-template-columns: 1fr; gap: 12px; }
+  .stories-head > p { margin-bottom: 0; }
+}
 
 .steps article,
 .step-btn {
@@ -1385,7 +1432,7 @@ main { animation: page-in 0.5s ease both; }
 }
 .mithr-hero-media { position: absolute; inset: 0 0 0 34%; }
 .mithr-hero-media video,
-.mithr-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 40% center; }
+.mithr-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 40% center; display: block; }
 .mithr-hero-media::after {
   content: "";
   position: absolute;
@@ -1395,7 +1442,7 @@ main { animation: page-in 0.5s ease both; }
     linear-gradient(0deg, rgba(17, 17, 17, 0.8) 0%, rgba(17, 17, 17, 0) 28%);
 }
 .mithr-hero-copy { position: relative; z-index: 1; }
-.mithr-logo { display: block; width: clamp(180px, 22vw, 280px); height: auto; }
+.mithr-logo { display: block; width: clamp(180px, 22vw, 280px); height: auto; background: none; }
 .mithr-hero h1 {
   max-width: 12ch;
   margin-top: 28px;
@@ -1675,4 +1722,72 @@ main { animation: page-in 0.5s ease both; }
   .lang-card { min-height: 300px; }
   .mithr-demo-grid { grid-template-columns: 1fr; gap: 32px; }
   .mithr-stage { height: 520px; }
+}
+
+@media (max-width: 980px) {
+  .wrap,
+  .reel-copy,
+  .note {
+    width: min(var(--wrap), calc(100% - 32px));
+  }
+
+  main .statement,
+  main .note,
+  main .cards,
+  main .steps,
+  main .steps-4,
+  main .row-static,
+  main .purpose,
+  main .cta,
+  main .industry,
+  main .rows > a,
+  main .stories-head {
+    grid-template-columns: 1fr;
+  }
+
+  .band { padding: 52px 0; }
+  .statement { gap: 20px; padding: 48px 0 8px; }
+  .statement .watch { min-height: 220px; }
+  .statement h2,
+  .band h2,
+  .helps h2 { max-width: none; }
+
+  .note {
+    min-height: 0;
+    margin-top: 28px;
+    border-radius: 20px;
+  }
+  .note-copy,
+  .note-panel {
+    min-height: 0;
+    padding: 28px 24px;
+  }
+  .note-copy h2 { font-size: clamp(32px, 8vw, 44px); }
+  .note-nav { margin-top: 24px; }
+
+  .stories-head { gap: 12px; }
+  .cards,
+  #stories .stories-cards { gap: 32px; margin-top: 28px; }
+  main .card img,
+  main#main #stories .story img { height: 200px; }
+  .card h3 { font-size: 26px; }
+
+  .helps { padding-top: 48px; }
+  .steps,
+  .steps-4 { gap: 28px; margin-top: 28px; padding-top: 8px; }
+  .steps span,
+  .steps-4 span { font-size: 48px; }
+
+  .page-hero { min-height: 320px; padding: 112px 0 40px; }
+  .logos { padding-bottom: 56px; }
+  .footer-mark { font-size: 64px; }
+}
+
+@media (min-width: 981px) {
+  .statement { grid-template-columns: 1.15fr 0.85fr; }
+  .note { grid-template-columns: 1fr 1fr; min-height: 460px; }
+  .note-panel { min-height: 460px; }
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .steps-4 { grid-template-columns: repeat(4, 1fr); }
+  .row-static { grid-template-columns: minmax(200px, 320px) 1fr; }
 }

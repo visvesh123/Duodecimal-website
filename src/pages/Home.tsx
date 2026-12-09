@@ -44,15 +44,39 @@ const helps = [
 ]
 
 const stories = [
-  { img: "/media/abstract-lattice.jpg", kicker: "Manufacturing", title: "The plant, as a system.", line: "Predictive maintenance, quality inspection, and operator copilots.", to: "/industries/manufacturing" },
-  { img: "/media/abstract-blue.jpg", kicker: "Agentic AI", title: "Agents are joining the workforce.", line: "Enterprise AI is moving from answers to action.", to: "/insights/agentic-enterprise" },
-  { img: "/media/abstract-fold.jpg", kicker: "Responsible AI", title: "Trust, built in.", line: "Six principles behind every system we build.", to: "/responsible-ai" },
+  {
+    img: "/media/plant-subtle.jpg",
+    alt: "A quiet blue wave on a deep field",
+    kicker: "Manufacturing",
+    title: "The autonomous plant.",
+    line: "Predictive. On the edge. A copilot beside every operator.",
+    cta: "See the floor",
+    to: "/industries/manufacturing",
+  },
+  {
+    img: "/media/abstract-blue.jpg",
+    alt: "",
+    kicker: "Agentic AI",
+    title: "Agents that close the loop.",
+    line: "Past chat. A digital workforce that plans, acts, and finishes.",
+    cta: "See it in action",
+    to: "/insights/agentic-enterprise",
+  },
+  {
+    img: "/media/abstract-fold.jpg",
+    alt: "",
+    kicker: "Responsible AI",
+    title: "Trust, at production scale.",
+    line: "Human in the loop. Full trace. Safe to ship.",
+    cta: "See the guardrails",
+    to: "/responsible-ai",
+  },
 ]
 
 const ideas = [
-  { img: "/media/abstract-fold.jpg", kicker: "Data Intelligence", title: "A record the model can trust.", line: "The answer and the report share one source." },
-  { img: "/media/abstract-blue.jpg", kicker: "Agentic AI", title: "Intelligence that can take a step.", line: "Your documents, your policy, your systems." },
-  { img: "/media/abstract-lattice.jpg", kicker: "Copilots", title: "Help, inside the work.", line: "In the application your teams already open." },
+  { img: "/media/idea-record.jpg", alt: "Three clear sheets stacked like a single record", kicker: "Data Intelligence", title: "A record the model can trust.", line: "The answer and the report share one source." },
+  { img: "/media/idea-agent.jpg", alt: "A quiet staircase of blue light", kicker: "Agentic AI", title: "Intelligence that can take a step.", line: "Your documents, your policy, your systems." },
+  { img: "/media/idea-copilot.jpg", alt: "Two soft lights overlapping", kicker: "Copilots", title: "Help, inside the work.", line: "In the application your teams already open." },
 ]
 
 const faqs = [
@@ -174,19 +198,24 @@ export default function Home() {
         </article>
       </section>
 
-      <section className="band" id="stories">
+      <section className="band stories" id="stories">
         <div className="wrap">
-          <p className="eyebrow">Stories</p>
-          <h2>Where the work gets stronger.</h2>
-          <div className="cards">
+          <div className="stories-head">
+            <div>
+              <p className="eyebrow">Stories</p>
+              <h2>The agentic shift.</h2>
+            </div>
+            <p>Predictive on the floor. Agents in the workflow. Trust before it ships.</p>
+          </div>
+          <div className="cards stories-cards">
             {stories.map((story) => (
-              <Link key={story.title} className="card" to={story.to}>
-                <img src={story.img} alt="" />
+              <Link key={story.title} className="card story" to={story.to}>
+                <img src={story.img} alt={story.alt} />
                 <div>
                   <small>{story.kicker}</small>
                   <h3>{story.title}</h3>
                   <p>{story.line}</p>
-                  <em>Read more</em>
+                  <em>{story.cta}</em>
                 </div>
               </Link>
             ))}
@@ -221,7 +250,7 @@ export default function Home() {
           <div className="cards">
             {ideas.map((idea) => (
               <article key={idea.title} className="card">
-                <img src={idea.img} alt="" />
+                <img src={idea.img} alt={idea.alt} />
                 <div>
                   <small>{idea.kicker}</small>
                   <h3>{idea.title}</h3>
